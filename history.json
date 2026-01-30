@@ -1,0 +1,42 @@
+[
+  {
+    "timestamp": "20260129_143114",
+    "original_filename": "без людей.png",
+    "result_filename": "result_20260129_143114_без людей.png",
+    "total_people": 0,
+    "free_chairs": 7,
+    "occupancy_percent": 0
+  },
+  {
+    "timestamp": "20260129_143412",
+    "original_filename": "фото с людьми.jpg",
+    "result_filename": "result_20260129_143149_фото с людьми.jpg",
+    "total_people": 6,
+    "free_chairs": 2,
+    "occupancy_percent": 75
+  },
+  {
+    "timestamp": "20260129_144312",
+    "original_filename": "фото 2.jpg",
+    "result_filename": "result_20260129_144312_фото 2.jpg",
+    "total_people": 8,
+    "free_chairs": 4,
+    "occupancy_percent": 67
+  },
+  {
+    "timestamp": "20260129_145213",
+    "original_filename": "фото 3.jpg",
+    "result_filename": "result_20260129_145213_фото с людьми.jpg",
+    "total_people": 6,
+    "free_chairs": 8,
+    "occupancy_percent": 43
+  },
+  {
+    "timestamp": "20260129_145522",
+    "original_filename": "фото 4.jpg",
+    "result_filename": "result_20260129_145522_фото 4.jpg",
+    "total_people": 6,
+    "free_chairs": 2,
+    "occupancy_percent": 75
+  }
+]

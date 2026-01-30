@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>История анализов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="back-link">
+        <a href="/">← Назад к анализу</a>
+    </div>
+
+    <h1>История анализов</h1>
+
+    <div>
+        <button class="excel-button" onclick="window.location.href='/download_excel'">
+            Скачать Excel отчет
+        </button>
+    </div>
+
+    {% if history %}
+    <table>
+        <thead>
+            <tr>
+                <th>Дата и время</th>
+                <th>Файл</th>
+                <th>Люди</th>
+                <th>Свободные стулья</th>
+                <th>Заполненность</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in history|reverse %}
+            <tr>
+                <td>{{ item.timestamp }}</td>
+                <td>{{ item.original_filename }}</td>
+                <td>{{ item.total_people }}</td>
+                <td>{{ item.free_chairs }}</td>
+                <td>{{ item.occupancy_percent }}%</td>
+                <td>
+                    <button class="view-button" onclick="window.open('/static/uploads/{{ item.result_filename }}', '_blank')">
+                        Просмотреть
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty">История анализов пуста</div>
+    {% endif %}
+</body>
+</html>

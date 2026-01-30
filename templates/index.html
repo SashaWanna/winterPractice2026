@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Анализ заполненности зала</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Анализ заполненности зала по стульям</h1>
+
+    <div class="history-link">
+        <a href="/history">История анализов →</a>
+    </div>
+
+    <div class="upload-section">
+        <h3>Загрузите изображение</h3>
+        <input type="file" id="fileInput" accept="image/*">
+        <div>
+            <button onclick="uploadImage()">Анализировать</button>
+            <span id="loading" style="display:none; margin-left: 20px;">Обработка...</span>
+        </div>
+    </div>
+
+    <div id="results">
+        <h3>Результаты анализа</h3>
+
+        <div class="stat">
+            Всего людей (обнаружено): <strong id="total_people">0</strong>
+        </div>
+        <div class="stat">
+            Свободных стульев: <strong id="free_chairs">0</strong>
+        </div>
+        <div class="stat">
+            Заполненность: <strong id="occupancy_percent">0%</strong>
+            <div style="font-size: 11px; color: #666; margin-top: 5px;">
+                (люди / (люди + свободные стулья))
+            </div>
+        </div>
+
+        <div class="legend">
+            <span class="green">Зеленый</span> - свободные стулья,
+            <span class="red">Красный</span> - занятые стулья,
+            <span class="blue">Синий</span> - люди
+        </div>
+
+        <div class="images">
+            <div class="image-box">
+                <p>Исходное изображение:</p>
+                <img id="originalImg">
+            </div>
+            <div class="image-box">
+                <p>Результат анализа:</p>
+                <img id="resultImg">
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
